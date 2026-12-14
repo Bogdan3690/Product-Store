@@ -1,41 +1,36 @@
-import { NavLink, Route, Routes } from 'react-router'
+import { Route, Routes } from 'react-router'
 import './App.css'
+
 import { Home } from './pages/Home'
 import { About } from './pages/About'
 import { Products } from './pages/Products'
 import { NotFound } from './pages/NotFound'
-import styled from 'styled-components'
 import { ProductDetails } from './pages/ProductDetails'
-
-const StyledLink = styled(NavLink)`
-  color: grey;
-  list-style: none;
-  display: block;
-
-  gap: 10px;
-
-  &.active{
-    color: red;
-  }
-`
+import { Team } from "./components/Team"
+import { Reviews } from "./components/Reviews"
+import { Mission } from "./components/Mission"
+import { SharedLayout } from './components/SharedLayout'
 
 function App() {
 
   return (
-   <div>
-    <nav>
-      <StyledLink to="/">Home</StyledLink>
-      <StyledLink to="/about">About</StyledLink>
-      <StyledLink to="/products">Products</StyledLink>
-    </nav>
+
     <Routes>
-      <Route path='/' element={<Home />}/>
-      <Route path='/about'  element={<About />}/>
+      <Route path='/' element={<SharedLayout />}>
+      <Route index  element={<Home />}/>
+
+      <Route path='/about'  element={<About />}>
+        <Route path='mission'  element={<Mission />}/>
+        <Route path='team'  element={<Team />}/>
+        <Route path='reviews'  element={<Reviews />}/>
+      </Route>
+
       <Route path='/products'  element={<Products />}/>
       <Route path='/products/:productID'  element={<ProductDetails />}/>
       <Route path='*'  element={<NotFound />}/>
+      
+      </Route>
     </Routes>
-   </div>
   )
 }
 

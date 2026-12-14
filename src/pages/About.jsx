@@ -1,3 +1,5 @@
+import { Link, Outlet } from 'react-router'
+
 export const About = () => {
   return (
     <main>
@@ -15,6 +17,19 @@ export const About = () => {
         dolorum illum voluptatum dolores! Quas perferendis quis alias excepturi
         eaque voluptatibus eveniet error, nulla rem iusto?
       </p>
+      <ul>
+        <li>
+          <Link to="mission">mission</Link>
+        </li>
+        <li>
+          <Link to="team">team</Link>
+        </li>
+        <li>
+          <Link to="reviews">reviews</Link>
+        </li>
+      </ul>
+
+      <Outlet/>
     </main>
   );
 };
