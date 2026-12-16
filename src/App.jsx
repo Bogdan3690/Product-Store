@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import './App.css'
 
 import { Home } from './pages/Home'
@@ -28,6 +28,7 @@ function App() {
       <Route path='/products'  element={<Products />}/>
       <Route path='/products/:productID'  element={<ProductDetails />}/>
       <Route path='*'  element={<NotFound />}/>
+      {/* <Route path='*'  element={<Navigate to="/" />}/> */}
       
       </Route>
     </Routes>

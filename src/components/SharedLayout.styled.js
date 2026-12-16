@@ -32,6 +32,8 @@ export const Link = styled(NavLink)`
   text-decoration: none;
   color: white;
   font-weight: 500;
+  color: white;
+  list-style: none;
 
   &.active {
     color: white;
